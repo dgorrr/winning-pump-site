@@ -4,6 +4,7 @@ import { company } from "@/data/company";
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.winningpump.com/#organization",
   name: company.brandName,
   legalName: company.legalName,
   foundingDate: String(company.founded),

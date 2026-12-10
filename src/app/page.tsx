@@ -101,8 +101,47 @@ export default function HomePage() {
     return () => clearInterval(timer);
   }, [carouselSlides.length]);
 
+  const siteUrl = "https://www.winningpump.com";
+  const organizationId = `${siteUrl}/#organization`;
+  const homepageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: company.brandName,
+        legalName: company.legalName,
+        foundingDate: String(company.founded),
+        url: siteUrl,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: company.location.address,
+          addressLocality: `${company.location.city} City`,
+          addressRegion: company.location.province,
+          postalCode: company.location.postalCode,
+          addressCountry: company.location.country === "China" ? "CN" : company.location.country,
+        },
+        telephone: company.contact.phone,
+        email: company.contact.email,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: company.brandName,
+        publisher: {
+          "@id": organizationId,
+        },
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans antialiased">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageSchema) }}
+      />
 
       {/* HERO SECTION */}
       <section className="relative h-[760px] lg:h-[820px] overflow-hidden bg-black">
